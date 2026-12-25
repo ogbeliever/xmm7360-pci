@@ -1,0 +1,10 @@
+[Unit]
+Description=Bring up Intel XMM7360 modem shortly after boot
+
+[Timer]
+OnBootSec=20s
+Unit=xmm7360-wwan.service
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

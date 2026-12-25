@@ -1,0 +1,9 @@
+[Unit]
+Description=Bring up Intel XMM7360 modem (wwan0)
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/xmm7360-pci/scripts/wwan-connect.sh
+RemainAfterExit=yes
+TimeoutStartSec=300

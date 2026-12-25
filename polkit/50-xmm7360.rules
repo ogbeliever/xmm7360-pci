@@ -1,0 +1,21 @@
+// Passwordless pkexec for the XMM7360 Modem app's helper scripts.
+//
+// Access is limited to the local user 'ogbeliever' and to the exact
+// root-owned program paths installed by scripts/install-system.sh.
+// Arguments are validated by the helper scripts themselves.
+polkit.addRule(function(action, subject) {
+    if (action.id !== "org.freedesktop.policykit.exec") {
+        return;
+    }
+    if (subject.user !== "ogbeliever") {
+        return;
+    }
+    var program = action.lookup("program");
+    if (program === "/usr/local/lib/xmm7360-pci/scripts/wwan-connect.sh" ||
+        program === "/usr/local/lib/xmm7360-pci/scripts/wwan-disconnect.sh" ||
+        program === "/usr/local/lib/xmm7360-pci/scripts/ussd.sh" ||
+        program === "/usr/local/lib/xmm7360-pci/scripts/diag-at.sh" ||
+        program === "/usr/local/lib/xmm7360-pci/scripts/sms.py") {
+        return polkit.Result.YES;
+    }
+});

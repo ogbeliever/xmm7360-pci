@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=XMM7360 Modem
+Comment=Connect and monitor the Intel XMM7360 mobile modem
+Exec=/usr/bin/python3 "/home/ogbeliever/xmm7360-pci/app/xmm7360-modem.py"
+Icon=/home/ogbeliever/xmm7360-pci/app/xmm7360-modem.svg
+Terminal=false
+Categories=Network;
+Keywords=modem;wwan;lte;4g;3g;mtn;internet;xmm7360;
+StartupNotify=true
+StartupWMClass=io.github.xmm7360modem.Modem

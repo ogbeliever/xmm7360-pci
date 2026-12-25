@@ -1,0 +1,10 @@
+[Unit]
+Description=Listen for incoming SMS on Intel XMM7360 (RPC)
+After=xmm7360-wwan.service
+ConditionPathExists=/dev/wwan0xmmrpc0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/lib/xmm7360-pci/scripts/sms-listener.py
+Restart=always
+RestartSec=3
